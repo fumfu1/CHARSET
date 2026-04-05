@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>채팅 백업</title>
+  <style>
+    body {
+      background: #111;
+      color: white;
+      font-family: sans-serif;
+      padding: 20px;
+    }
+    textarea {
+      width: 100%;
+      height: 300px;
+      background: #222;
+      color: white;
+      border: none;
+      padding: 10px;
+    }
+    button {
+      margin-top: 10px;
+      padding: 10px;
+      background: red;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<h1>채팅 백업 도구</h1>
+
+<textarea id="input" placeholder="채팅 복붙"></textarea><br>
+
+<button onclick="downloadTXT()">TXT 저장</button>
+<button onclick="downloadDOC()">DOC 저장</button>
+
+<script>
+function downloadTXT() {
+  const text = document.getElementById("input").value;
+  const blob = new Blob([text], { type: "text/plain" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "chat.txt";
+  a.click();
+}
+
+function downloadDOC() {
+  const text = document.getElementById("input").value;
+  const blob = new Blob(
+    ['<html><body>' + text.replace(/\n/g, "<br>") + '</body></html>'],
+    { type: "application/msword" }
+  );
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "chat.doc";
+  a.click();
+}
+</script>
+
+</body>
+</html>
